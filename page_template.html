@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille data de Riccardo Santini</title>
+<meta name="description" content="Les derniers articles de mes sources sur l’analytics engineering, la qualité des données et la fiabilité de l’IA, mis à jour chaque lundi.">
+<script>
+// Applied before the first paint, so a saved dark theme never flashes white
+try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+</script>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ground:#FDFDFE;--line:#DDE1E8;--ink:#0B0C0F;--muted:#555C69;--blue:#2459C9;--dot:#2F6BE4;--ease:cubic-bezier(.2,.7,.2,1);interpolate-size:allow-keywords}
+[data-theme=dark]{color-scheme:dark;--ground:#0B0C0F;--line:#2A2E37;--ink:#F2F3F5;--muted:#9BA1AC;--blue:#7FAEFF;--dot:#4C8DFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{max-width:1120px;margin:0 auto;padding:0 40px 96px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
+ul{list-style:none;margin:0;padding:0}
+p{margin:0}
+
+header{position:relative;min-height:min(600px,78vh);display:flex;flex-direction:column;justify-content:space-between;padding:30px 0 56px}
+canvas{position:absolute;top:0;right:-40px;width:58%;height:100%}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:.95rem;pointer-events:none}
+#theme{font:inherit;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;pointer-events:auto;transition:border-color .2s}
+#theme:hover{border-color:var(--ink)}
+.intro{position:relative;max-width:500px;pointer-events:none}
+h1{font-size:clamp(2.5rem,5.4vw,4.1rem);font-weight:600;line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+.intro p{color:var(--muted);font-size:1.1rem;max-width:40ch}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ground);z-index:1}
+.tabs{position:relative;display:flex;gap:30px}
+.tabs button{font:inherit;color:var(--muted);background:none;border:0;padding:18px 0;cursor:pointer;white-space:nowrap;transition:color .2s}
+.tabs button:hover,.tabs [aria-selected=true]{color:var(--ink)}
+.cursor{position:absolute;bottom:-1px;left:0;height:2px;width:1px;background:var(--ink);transform-origin:left;transition:transform .35s var(--ease)}
+.bar input{font:inherit;width:230px;border:0;background:none;color:var(--ink);padding:18px 0;text-align:right}
+.bar input::placeholder{color:var(--muted)}
+.bar input:focus-visible{outline-offset:-6px}
+
+.title{letter-spacing:-.012em}
+.side{color:var(--muted);font-size:.95rem}
+.rows li{border-bottom:1px solid var(--line)}
+.line,#sources .rows li{display:grid;grid-template-columns:1fr 330px 1em;gap:28px;padding:17px 0;align-items:baseline}
+.rows .title{transition:color .2s}
+.abstract{max-width:66ch;margin-bottom:12px}
+.line:hover .title{color:var(--blue)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.line::after{content:"+";color:var(--muted);text-align:center;transition:transform .35s var(--ease)}
+a.line::after{content:"↗"}
+[open] .line::after{transform:rotate(45deg)}
+[open] .title{font-weight:600}
+details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto}
+.more{padding:0 0 24px}
+.go{color:var(--blue);font-weight:600}
+.go:hover{text-decoration:underline;text-underline-offset:4px}
+#recent .side{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+#sources .rows li{grid-template-columns:260px 1fr}
+#sources .title{font-weight:600}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;padding:36px 0 28px}
+.how ol{grid-column:1/-1;margin:14px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px}
+.how ol li{counter-increment:q}
+.how ol li::before{content:counter(q);display:block;color:var(--blue);font-weight:600;margin-bottom:4px}
+.all{font:inherit;font-weight:600;color:var(--blue);background:none;border:0;padding:24px 0;cursor:pointer}
+.note{padding:24px 0;color:var(--muted)}
+[hidden]{display:none!important}
+.js section>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font-size:1.2rem;margin:40px 0 8px}
+footer{padding-top:48px;color:var(--muted);font-size:.9rem}
+
+@media(max-width:760px){
+.page{padding:0 20px 64px}
+header{min-height:0;padding:20px 0 32px;gap:0}
+canvas{position:static;order:1;width:calc(100% + 40px);height:200px;margin:14px -20px 26px}
+.intro{order:2}
+.bar{display:block}
+.tabs{gap:20px}.tabs button{padding:15px 0;font-size:.95rem}
+.bar input{width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--line)}
+#sources .rows li,.how{grid-template-columns:1fr;gap:3px}
+.line{grid-template-columns:1fr 1em;gap:3px 16px}.line .side{grid-row:2}
+.how{gap:16px}.how ol{grid-template-columns:1fr}
+#recent .side{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,::details-content{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="top"><span>Riccardo Santini</span><button id="theme" hidden>Thème sombre</button></div>
+<div class="intro">
+<h1>Des données qu’on peut croire.</h1>
+<p>Les derniers articles de {{SOURCE_COUNT}} sources que j’ai choisies pour suivre l’analytics engineering, la qualité des données et la fiabilité de l’IA. Mise à jour chaque lundi, la dernière le {{UPDATED}}.</p>
+</div>
+</header>
+<main>
+<div class="bar" id="bar" hidden>
+<div class="tabs" role="tablist" aria-label="Contenu de la veille">
+<button role="tab" id="t-recent" aria-controls="recent" aria-selected="true">Derniers articles</button>
+<button role="tab" id="t-sources" aria-controls="sources" aria-selected="false" tabindex="-1">Ma méthode</button>
+<span class="cursor"></span>
+</div>
+<input type="search" id="search" placeholder="Chercher un article" aria-label="Chercher un article">
+</div>
+<section id="recent">
+<h2>Derniers articles</h2>
+{{WARNING}}
+<ul class="rows">
+{{RECENT}}
+</ul>
+<p class="note" id="status" aria-live="polite" hidden></p>
+<button class="all" id="all" hidden>Afficher les {{RECENT_COUNT}} articles</button>
+</section>
+<section id="sources">
+<h2>Ma méthode</h2>
+<div class="how">
+<p>Chaque lundi, un programme lit mes {{SOURCE_COUNT}} sources et affiche leurs articles des 30 derniers jours. Il ne trie pas : le tri, c’est le choix des sources.</p>
+<p>J’ai essayé de confier le tri des articles à une IA. Sur deux séries de 30, elle a fait le même choix que moi 19 fois, puis 14. J’ai préféré mieux choisir mes sources.</p>
+<ol>
+<li>M’aide-t-elle à construire des données fiables, de la modélisation aux contrôles ?</li>
+<li>Est-elle écrite par ceux qui font l’outil, ou par des auteurs qui signent et datent ?</li>
+<li>Apprend-elle quelque chose, même quand elle a un produit à vendre ?</li>
+</ol>
+</div>
+<ul class="rows">
+{{SOURCES}}
+</ul>
+</section>
+</main>
+<footer>Les articles et leurs résumés appartiennent à leurs auteurs. Cette page montre le résumé que chaque site diffuse, avec le lien vers l’article.</footer>
+</div>
+<script>
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+// Tabs. Without JavaScript, the two sections simply follow each other.
+const tabs = [...document.querySelectorAll("[role=tab]")], cursor = document.querySelector(".cursor");
+$("bar").hidden = false;
+function moveCursor() {
+  const tab = tabs.find(t => t.ariaSelected === "true");
+  cursor.style.transform = `translateX(${tab.offsetLeft}px) scaleX(${tab.offsetWidth})`;
+}
+function select(tab) {
+  for (const t of tabs) {
+    t.ariaSelected = String(t === tab);
+    t.tabIndex = t === tab ? 0 : -1;
+    const panel = $(t.getAttribute("aria-controls"));
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", t.id);
+    panel.hidden = t !== tab;
+  }
+  moveCursor();
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => { $("search").value = ""; filter(); select(tab); };
+  tab.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { const next = tabs[(i + step + tabs.length) % tabs.length]; next.click(); next.focus(); }
+  };
+});
+addEventListener("resize", moveCursor);
+
+// Recent articles: a short list first, everything on demand or when searching
+const rows = [...document.querySelectorAll("#recent li")], SHORT = 10;
+let expanded = false;
+function filter() {
+  const query = fold($("search").value.trim());
+  let shown = 0;
+  rows.forEach((row, i) => {
+    row.hidden = query ? !fold(row.textContent).includes(query) : !expanded && i >= SHORT;
+    shown += !row.hidden;
+    // A word found only in the summary would stay hidden: open the line
+    const box = row.querySelector("details");
+    if (box) box.open = Boolean(query) && !fold(row.querySelector(".title").textContent).includes(query) && fold(box.querySelector(".abstract").textContent).includes(query);
+  });
+  $("all").hidden = Boolean(query) || expanded || rows.length <= SHORT;
+  $("status").hidden = !query;
+  $("status").textContent = !query ? "" : shown ? `${shown} article${shown > 1 ? "s" : ""} sur ${rows.length}` : "Aucun article ne contient ce mot. Essaie « data » ou « agent ».";
+}
+$("search").oninput = () => { select(tabs[0]); filter(); };
+$("all").onclick = () => { expanded = true; filter(); rows[SHORT].querySelector(".line").focus(); };
+filter();
+select(tabs[0]);
+document.fonts.ready.then(moveCursor);
+
+// The field: scattered points line up near the pointer, raw data becoming reliable
+const canvas = $("field"), ctx = canvas.getContext("2d");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GAP = 22, REACH = 150;
+let points = [], width, height, pointer = null, running = false, sweep = still ? 1 : 0;
+let colors;
+function readColors() {
+  const style = getComputedStyle(document.documentElement);
+  colors = { dot: style.getPropertyValue("--dot"), ink: style.getPropertyValue("--ink") };
+}
+readColors();
+function layout() {
+  const ratio = Math.min(devicePixelRatio, 2);
+  width = canvas.clientWidth; height = canvas.clientHeight;
+  canvas.width = width * ratio; canvas.height = height * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  points = [];
+  for (let x = GAP; x < width; x += GAP) for (let y = GAP; y < height; y += GAP) {
+    const angle = Math.random() * 6.283, distance = 6 + Math.random() * 20;
+    points.push({ x, y, dx: Math.cos(angle) * distance, dy: Math.sin(angle) * distance, order: 0 });
+  }
+  wake();
+}
+function draw() {
+  // One slow pass on arrival shows what the pointer does
+  let source = pointer;
+  if (!source && sweep < 1) { sweep += .0065; source = { x: sweep * (width + 2 * REACH) - REACH, y: height * .5 }; }
+  let moving = sweep < 1;
+  ctx.clearRect(0, 0, width, height);
+  for (const p of points) {
+    const near = source ? Math.max(0, 1 - Math.hypot(p.x - source.x, p.y - source.y) / REACH) : 0;
+    const target = Math.min(1, near * 2.2);
+    p.order += (target - p.order) * (target > p.order ? .16 : .035);
+    if (Math.abs(target - p.order) > .004) moving = true;
+    const loose = 1 - p.order, edge = Math.min(1, p.x / (width * .3));
+    ctx.globalAlpha = (.38 + .62 * p.order) * edge;
+    ctx.fillStyle = p.order > .5 ? colors.dot : colors.ink;
+    const size = 2.2 + 1.8 * p.order;
+    ctx.fillRect(p.x + p.dx * loose - size / 2, p.y + p.dy * loose - size / 2, size, size);
+  }
+  running = moving;
+  if (moving) requestAnimationFrame(draw);
+}
+function wake() { if (!running) { running = true; requestAnimationFrame(draw); } }
+document.querySelector("header").addEventListener("pointermove", e => {
+  const box = canvas.getBoundingClientRect();
+  pointer = { x: e.clientX - box.left, y: e.clientY - box.top }; sweep = 1; wake();
+});
+document.querySelector("header").addEventListener("pointerleave", () => { pointer = null; wake(); });
+new ResizeObserver(layout).observe(canvas);
+
+const root = document.documentElement, themeButton = $("theme");
+function nameTheme() { themeButton.textContent = root.dataset.theme === "dark" ? "Thème clair" : "Thème sombre"; }
+themeButton.hidden = false;
+nameTheme();
+themeButton.onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  // Storage can be blocked: the theme then lasts until the page closes
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  nameTheme(); readColors(); wake();
+};
+</script>
+</body>
+</html>

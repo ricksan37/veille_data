@@ -1,0 +1,8 @@
+[
+  {"name": "dbt Developer Blog", "url": "https://docs.getdbt.com/blog/rss.xml", "why": "Écrit par l'équipe qui développe dbt"},
+  {"name": "Learn Analytics Engineering", "url": "https://learnanalyticsengineering.substack.com/feed", "why": "Articles pratiques sur dbt et la modélisation ; parfois promotionnel"},
+  {"name": "Data Engineering Weekly", "url": "https://www.dataengineeringweekly.com/feed", "why": "Sélection et articles de fond sur le data engineering"},
+  {"name": "Bitol", "url": "https://bitol.io/feed/", "why": "Projet de la Linux Foundation, à l'origine d'un standard ouvert de contrats de données"},
+  {"name": "DataKitchen", "url": "https://datakitchen.io/feed/", "why": "Spécialiste des tests de données ; éditeur, donc parfois promotionnel"},
+  {"name": "martinfowler.com", "url": "https://martinfowler.com/feed.atom", "why": "Articles de fond signés, plus larges que la data"}
+]
