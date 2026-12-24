@@ -64,10 +64,12 @@ repeated = {excerpt for excerpt, count in counts.items() if count > 1}
 articles = [article for article in articles if article["published"] >= since and article["source"] in names]
 articles.sort(key=lambda article: article["published"], reverse=True)
 
-failed = [report["source"] for report in manifest["sources"] if report["error"] and report["source"] in names]
+shown = {article["source"] for article in articles}
+failed = [report["source"] + (" (articles d'une lecture précédente)" if report["source"] in shown else "")
+          for report in manifest["sources"] if report["error"] and report["source"] in names]
 values = {
     "UPDATED": french_date(manifest["collected_at"], year=True),
-    "WARNING": f'<p class="note">Non lu cette semaine : {text(", ".join(failed))}.</p>' if failed else "",
+    "WARNING": f'<p class="note">Non lu au dernier passage : {text(", ".join(failed))}.</p>' if failed else "",
     "RECENT": "\n".join(recent(article) for article in articles),
     "RECENT_COUNT": str(len(articles)),
     "SOURCES": "\n".join(f'<li><span class="title">{text(s["name"])}</span><span class="side">{text(s["why"])}</span></li>' for s in sources),

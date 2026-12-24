@@ -4,7 +4,7 @@ My weekly watch on analytics engineering, data quality and reliable AI. A script
 
 ## How it works
 
-1. `collect.py` reads the feeds listed in `sources.json` and keeps the last 90 days. A broken feed does not stop the others.
+1. `collect.py` reads the feeds listed in `sources.json` and keeps the last 90 days. A broken feed does not stop the others: its last known articles, saved in `last_articles.jsonl`, are shown with a notice.
 2. `build_page.py` writes `site/index.html` from the latest collection: every article of the last 30 days, newest first.
 3. `.github/workflows/weekly.yml` runs both every Monday and publishes the page with GitHub Pages.
 
