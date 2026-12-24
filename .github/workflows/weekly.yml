@@ -1,0 +1,52 @@
+# Collects the feeds and publishes the page every Monday, and after each change.
+
+name: Weekly update
+
+on:
+  schedule:
+    # Monday 04:23 UTC. Off the hour, when GitHub runners are less busy.
+    - cron: "23 4 * * 1"
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write  # to save the history of the runs
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Collect the feeds
+        run: python3 collect.py
+      - name: Build the page
+        run: python3 build_page.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: deployment
+      - name: Save the history
+        # Also keeps the schedule alive: GitHub disables it after 60 days
+        # without activity in a public repository.
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add collections.csv
+          git commit -m "Record weekly collection"
+          git push
