@@ -12,13 +12,13 @@ try { if (localStorage.getItem("theme") === "dark") document.documentElement.dat
 <style>
 @font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ground:#FDFDFE;--line:#DDE1E8;--ink:#0B0C0F;--muted:#555C69;--blue:#2459C9;--dot:#2F6BE4;--ease:cubic-bezier(.2,.7,.2,1);interpolate-size:allow-keywords}
-[data-theme=dark]{color-scheme:dark;--ground:#0B0C0F;--line:#2A2E37;--ink:#F2F3F5;--muted:#9BA1AC;--blue:#7FAEFF;--dot:#4C8DFF}
+:root{color-scheme:light;--ground:#FDFDFE;--line:#DDE1E8;--ink:#0B0C0F;--muted:#555C69;--accent:#1F7A3A;--dot:#3B9440;--edge:#838B9A;--ease:cubic-bezier(.2,.7,.2,1);interpolate-size:allow-keywords}
+[data-theme=dark]{color-scheme:dark;--ground:#0B0C0F;--line:#2A2E37;--ink:#F2F3F5;--muted:#9BA1AC;--accent:#6FCF8A;--dot:#4DB865;--edge:#6C7484}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .page{max-width:1120px;margin:0 auto;padding:0 40px 96px}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
 ul{list-style:none;margin:0;padding:0}
 p{margin:0}
 
@@ -36,17 +36,16 @@ h1{font-size:clamp(2.5rem,5.4vw,4.1rem);font-weight:600;line-height:1.03;letter-
 .tabs button{font:inherit;color:var(--muted);background:none;border:0;padding:18px 0;cursor:pointer;white-space:nowrap;transition:color .2s}
 .tabs button:hover,.tabs [aria-selected=true]{color:var(--ink)}
 .cursor{position:absolute;bottom:-1px;left:0;height:2px;width:1px;background:var(--ink);transform-origin:left;transition:transform .35s var(--ease)}
-.bar input{font:inherit;width:230px;border:0;background:none;color:var(--ink);padding:18px 0;text-align:right}
+.bar input{font:inherit;width:250px;border:1px solid var(--edge);border-radius:99px;background:none;color:var(--ink);padding:7px 16px}
 .bar input::placeholder{color:var(--muted)}
-.bar input:focus-visible{outline-offset:-6px}
 
 .title{letter-spacing:-.012em}
 .side{color:var(--muted);font-size:.95rem}
 .rows li{border-bottom:1px solid var(--line)}
-.line,#sources .rows li{display:grid;grid-template-columns:1fr 330px 1em;gap:28px;padding:17px 0;align-items:baseline}
+.line,#sources .rows li{display:grid;grid-template-columns:minmax(0,1fr) 330px 1em;gap:28px;padding:17px 0;align-items:baseline}
 .rows .title{transition:color .2s}
 .abstract{max-width:66ch;margin-bottom:12px}
-.line:hover .title{color:var(--blue)}
+.line:hover .title{color:var(--accent)}
 summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 .line::after{content:"+";color:var(--muted);text-align:center;transition:transform .35s var(--ease)}
@@ -56,7 +55,7 @@ a.line::after{content:"↗"}
 details::details-content{height:0;overflow:clip;transition:height .35s var(--ease),content-visibility .35s allow-discrete}
 details[open]::details-content{height:auto}
 .more{padding:0 0 24px}
-.go{color:var(--blue);font-weight:600}
+.go{color:var(--accent);font-weight:600}
 .go:hover{text-decoration:underline;text-underline-offset:4px}
 #recent .side{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
 #sources .rows li{grid-template-columns:260px 1fr}
@@ -64,8 +63,8 @@ details[open]::details-content{height:auto}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;padding:36px 0 28px}
 .how ol{grid-column:1/-1;margin:14px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px}
 .how ol li{counter-increment:q}
-.how ol li::before{content:counter(q);display:block;color:var(--blue);font-weight:600;margin-bottom:4px}
-.all{font:inherit;font-weight:600;color:var(--blue);background:none;border:0;padding:24px 0;cursor:pointer}
+.how ol li::before{content:counter(q);display:block;color:var(--accent);font-weight:600;margin-bottom:4px}
+.all{font:inherit;font-weight:600;color:var(--accent);background:none;border:0;padding:24px 0;cursor:pointer}
 .note{padding:24px 0;color:var(--muted)}
 [hidden]{display:none!important}
 .js section>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -79,13 +78,14 @@ canvas{position:static;order:1;width:calc(100% + 40px);height:200px;margin:14px 
 .intro{order:2}
 .bar{display:block}
 .tabs{gap:20px}.tabs button{padding:15px 0;font-size:.95rem}
-.bar input{width:100%;text-align:left;padding:13px 0;border-top:1px solid var(--line)}
+.bar input{width:100%;margin-bottom:14px;padding:10px 16px}
 #sources .rows li,.how{grid-template-columns:1fr;gap:3px}
-.line{grid-template-columns:1fr 1em;gap:3px 16px}.line .side{grid-row:2}
+.line{grid-template-columns:minmax(0,1fr) 1em;gap:3px 16px}.title{overflow-wrap:anywhere}.line .side{grid-row:2}
 .how{gap:16px}.how ol{grid-template-columns:1fr}
-#recent .side{justify-content:flex-start}
+#recent .side{justify-content:flex-start;flex-wrap:wrap;gap:0 16px;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,::details-content{transition:none!important}}
+@media(forced-colors:active){.cursor{background:Highlight}}
 </style>
 </head>
 <body>
