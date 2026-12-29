@@ -4,8 +4,10 @@ name: Weekly update
 
 on:
   schedule:
-    # Monday 04:23 UTC. Off the hour, when GitHub runners are less busy.
-    - cron: "23 4 * * 1"
+    # Four runs every Monday: two sites sometimes refuse GitHub's requests
+    # (HTTP 403), and a later run may get through.
+    # Off the hour, when GitHub runners are less busy. Times are in UTC.
+    - cron: "23 0,4,8,12 * * 1"
   push:
     branches: [main]
   workflow_dispatch: {}
